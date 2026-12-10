@@ -1,15 +1,27 @@
 {
   "name": "papertrade-ai",
   "owner": {
-    "name": "nirholas"
+    "name": "nirholas",
+    "url": "https://github.com/nirholas"
   },
-  "description": "Trade Papertrade BTC and ETH perps from Claude, ChatGPT, Codex, Cursor and any MCP client. Includes the remote MCP server, a trading skill and slash commands.",
+  "metadata": {
+    "description": "Papertrade AI plugins for Claude Code.",
+    "version": "0.1.0"
+  },
   "plugins": [
     {
       "name": "papertrade-ai",
       "source": "./plugins/papertrade-ai",
       "description": "Trade Papertrade BTC and ETH perps from Claude, ChatGPT, Codex, Cursor and any MCP client.",
-      "category": "finance"
+      "version": "0.1.0",
+      "category": "finance",
+      "keywords": [
+        "papertrade",
+        "trading",
+        "perps",
+        "mcp"
+      ],
+      "homepage": "https://papertrade-ai.ninabrekkerese.workers.dev/"
     }
   ]
 }

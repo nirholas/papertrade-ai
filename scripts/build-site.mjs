@@ -6,7 +6,7 @@
  *                      markdown), llms.txt, sitemap, robots, .well-known discovery files, images
  *   docs/tools.md      the tool reference, generated from the live tool registry
  *   server.json        MCP registry entry
- *   gemini-extension.json, .claude-plugin/*, .mcp.json, glama.json
+ *   gemini-extension.json, .claude-plugin/marketplace.json, .mcp.json, glama.json
  *
  * Versions, URLs and the tool list come from package.json, wrangler.jsonc and the registry, so
  * no listing can drift from the code. Run after `npm run build` (it imports dist/index.js).
@@ -18,6 +18,7 @@ import { Marked } from 'marked';
 import { Resvg } from '@resvg/resvg-js';
 import { z } from 'zod/v4';
 import { INDEXNOW_KEY } from './indexnow-key.mjs';
+import { claudeMarketplace } from './claude-plugin.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const out = join(root, 'public');
@@ -794,7 +795,7 @@ async function buildDiscovery(pages, ordered) {
 - MCP Registry name: ${REGISTRY_NAME}
 - Source: ${REPO} (MIT)
 
-Papertrade is a perpetual futures exchange on HyperEVM (chain 999) for BTC and ETH with up to 1000x leverage, $10 minimum margin and $10,000 minimum position size. Positions use real USDC. Trading through ${NAME} needs a session key the wallet owner approves with guardrails; the key cannot withdraw funds. Opening a position is always preview_trade, then open_position with the returned quoteId.
+Papertrade is a perpetual futures exchange on HyperEVM (chain 999) for BTC and ETH with up to 1000x leverage. The exchange sets the minimum margin and minimum position size (margin times leverage) and can change them; get_markets returns the current values. Positions use real USDC. Trading through ${NAME} needs a session key the wallet owner approves with guardrails; the key cannot withdraw funds. Opening a position is always preview_trade, then open_position with the returned quoteId.
 
 ## Docs
 
@@ -825,36 +826,7 @@ async function buildManifests() {
     JSON.stringify({ name: 'papertrade-ai', version: VERSION, description: SHORT, contextFileName: 'GEMINI.md', mcpServers: { papertrade: { httpUrl: MCP_URL } } }, null, 2) + '\n',
   );
   await writeRoot('.mcp.json', JSON.stringify({ mcpServers: { papertrade: { type: 'http', url: MCP_URL } } }, null, 2) + '\n');
-  await writeRoot(
-    '.claude-plugin/plugin.json',
-    JSON.stringify(
-      {
-        name: 'papertrade-ai',
-        version: VERSION,
-        description: `${SHORT} Includes the remote MCP server, a trading skill and slash commands.`,
-        author: { name: 'nirholas', url: 'https://github.com/nirholas' },
-        homepage: `${SITE}/`,
-        repository: REPO,
-        license: 'MIT',
-        keywords: ['papertrade', 'trading', 'perps', 'crypto', 'hyperevm', 'mcp'],
-      },
-      null,
-      2,
-    ) + '\n',
-  );
-  await writeRoot(
-    '.claude-plugin/marketplace.json',
-    JSON.stringify(
-      {
-        name: 'papertrade-ai',
-        owner: { name: 'nirholas', url: 'https://github.com/nirholas' },
-        metadata: { description: `${NAME} plugins for Claude Code.`, version: VERSION },
-        plugins: [{ name: 'papertrade-ai', source: './', description: SHORT, version: VERSION, category: 'finance', keywords: ['papertrade', 'trading', 'perps', 'mcp'], homepage: `${SITE}/` }],
-      },
-      null,
-      2,
-    ) + '\n',
-  );
+  await writeRoot('.claude-plugin/marketplace.json', JSON.stringify(claudeMarketplace({ name: NAME, version: VERSION, homepage: `${SITE}/`, short: SHORT }), null, 2) + '\n');
   await writeRoot('glama.json', JSON.stringify({ $schema: 'https://glama.ai/mcp/schemas/server.json', maintainers: ['nirholas'] }, null, 2) + '\n');
 }
 
