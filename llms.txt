@@ -1,8 +1,8 @@
 # papertrade-ai
 
-> Trade Papertrade BTC and ETH perps from Claude, ChatGPT, Codex, Cursor, Gemini CLI and VS Code. MCP server with OAuth, non-custodial session keys and guardrails.
+> Open-source MCP server for Papertrade, the BTC and ETH perpetual futures exchange on HyperEVM with up to 1000x leverage: live markets, liquidation maps, wallet analytics and guarded trading from Claude, ChatGPT, Codex, Cursor, Gemini CLI and VS Code through non-custodial session keys.
 
-papertrade-ai is an open-source repository by nirholas, part of the three.ws ecosystem.
+Papertrade AI is an MIT-licensed MCP server by nirholas. Connect it at `https://papertrade-ai.ninabrekkerese.workers.dev/mcp` (OAuth 2.1) or run it locally with `npx -y papertrade-ai`. Public tools (markets, charts, liquidation map, leaderboards, any wallet) need no wallet; trading uses a session key that can open, close and cancel but cannot withdraw, under guardrails the owner sets. Papertrade positions use real USDC.
 
 ## Docs
 
@@ -10,6 +10,7 @@ papertrade-ai is an open-source repository by nirholas, part of the three.ws eco
 - [What you can ask](https://github.com/nirholas/papertrade-ai/blob/HEAD/README.md#what-you-can-ask)
 - [Install](https://github.com/nirholas/papertrade-ai/blob/HEAD/README.md#install)
 - [Tools](https://github.com/nirholas/papertrade-ai/blob/HEAD/README.md#tools)
+- [FAQ](https://github.com/nirholas/papertrade-ai/blob/HEAD/README.md#faq)
 - [Security](https://github.com/nirholas/papertrade-ai/blob/HEAD/README.md#security)
 - [Develop and self-host](https://github.com/nirholas/papertrade-ai/blob/HEAD/README.md#develop-and-self-host)
 - [Risk](https://github.com/nirholas/papertrade-ai/blob/HEAD/README.md#risk)

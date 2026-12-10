@@ -38,7 +38,7 @@ Success:
 ```json
 {
   "ok": true,
-  "summary": "BTC 83023 (0.59% 24h), ... Minimum margin $10.00, minimum position size $10,000.",
+  "summary": "BTC 83023 (0.59% 24h), ... Minimum margin $10.00, minimum position size $500.00.",
   "data": { "markets": [ { "market": "BTC", "markPrice": 83023, "maxLeverage": 1000 } ] }
 }
 ```

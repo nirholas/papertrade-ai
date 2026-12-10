@@ -27,7 +27,7 @@ The trading session key is limited by the Papertrade exchange contract to openin
 
 ## What are the minimums?
 
-$10 margin per trade and $10,000 position size (margin times leverage). At $10 margin you need at least 1000x; at $20, at least 500x. Deposits must be at least 10 USDC.
+The exchange sets them and can change them, so `get_markets` always returns the current minimum margin and minimum position size (margin times leverage). On 2026-12-10 they were $10 margin and $500 position size, so a $10 trade needs at least 50x. Deposits must be at least 10 USDC.
 
 ## How does liquidation work?
 

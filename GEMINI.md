@@ -11,7 +11,7 @@ Papertrade is a BTC and ETH perpetual futures exchange on HyperEVM, priced off H
 2. **Always preview first.** Opening is two calls: `preview_trade`, then `open_position` with the identical market, side, margin and leverage plus the returned `quoteId`. Show the user the entry price, bust (liquidation) price, distance to liquidation in percent, and the PnL scenarios, then wait for an explicit yes. The quote expires after 3 minutes; if it has expired, preview again.
 3. **State the risk in numbers.** At 1000x a 0.1% move against the position liquidates it and the full margin is lost. Say the liquidation distance plainly, every time.
 4. **Respect guardrails.** If a tool says a guardrail blocked the trade, explain which limit (margin, leverage, daily size, open positions, market) and that only the wallet owner can change it by reconnecting the app. Never try to split or disguise a trade to get around a limit.
-5. **Minimums.** $10 margin and $10,000 position size (margin times leverage). So $10 needs 1000x, $20 needs at least 500x, $50 needs at least 200x. Suggest a valid combination instead of failing.
+5. **Minimums.** The exchange sets a minimum margin and a minimum position size (margin times leverage), and it changes them. Read the current values from `get_markets` (`minimumMarginUsd`, `minimumNotionalUsd`) instead of assuming them; on 2026-12-10 they were $10 margin and $500 position size, so $10 margin needs at least 50x. `preview_trade` also rejects a trade below them. Suggest a valid combination instead of failing.
 
 ## Which tool
 

@@ -6,7 +6,7 @@
 
 **Trade Papertrade BTC and ETH perps from Claude, ChatGPT, Codex, Cursor, Gemini CLI, VS Code and any MCP client.**
 
-Open-source [Model Context Protocol](https://modelcontextprotocol.io) server with live markets, wallet analytics, liquidation maps, and guarded trading through non-custodial session keys.
+Papertrade AI is an open-source [Model Context Protocol](https://modelcontextprotocol.io) (MCP) server that connects AI assistants to Papertrade, a perpetual futures exchange for BTC and ETH on HyperEVM with up to 1000x leverage: live markets, wallet analytics, liquidation maps, and guarded trading through non-custodial session keys.
 
 [![npm](https://img.shields.io/npm/v/papertrade-ai?style=flat-square&color=0a8f5b)](https://www.npmjs.com/package/papertrade-ai)
 [![MCP Registry](https://img.shields.io/badge/MCP_Registry-io.github.nirholas%2Fpapertrade--ai-0a8f5b?style=flat-square)](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.nirholas/papertrade-ai)
@@ -126,6 +126,32 @@ Deploy your own copy to Cloudflare Workers with one KV namespace and one secret:
 | `src/web/` | MCP Apps widget, connect and account pages |
 | `docs/` | Documentation (rendered to the website) |
 | `scripts/build-site.mjs` | Website, `llms.txt`, sitemap, discovery files, manifests |
+
+## FAQ
+
+**Is Papertrade AI official?**
+No. It is an independent open-source project, not affiliated with Papertrade. It uses the same public endpoints and the same signed messages as the official web app.
+
+**Does "Papertrade" mean fake money?**
+No. Despite the name, Papertrade positions use real USDC deposited to your account, and losses are real.
+
+**What does it cost?**
+Papertrade AI is free and MIT licensed. Papertrade charges its own fees: a one-time 1 USDC activation fee on the first deposit and a 2% fee on winning trades, whose payout also follows the exchange win curve. `calculate_position` shows the exact net PnL.
+
+**Can the AI withdraw or steal my funds?**
+No. The session key is limited by the Papertrade exchange contract to opening, closing and cancelling positions; it cannot withdraw or transfer. On top of that the server enforces your guardrails and, by default, needs your explicit confirmation of every trade.
+
+**Do I need to connect a wallet?**
+Only for your own account and for trading. Markets, charts, the liquidation map, leaderboards, top trades and any wallet lookup work without one, including over plain HTTPS.
+
+**What are the minimum trade sizes?**
+The exchange sets a minimum margin and a minimum position size (margin times leverage) and can change them, so `get_markets` returns the current values. On 2026-12-10 they were $10 margin and $500 position size. Deposits must be at least 10 USDC.
+
+**How do I revoke access?**
+Open [/account](https://papertrade-ai.ninabrekkerese.workers.dev/account), sign a free message and click Revoke. The tokens and the session key are deleted immediately.
+
+**Can I run it myself?**
+Yes: `npx -y papertrade-ai` runs it locally over stdio, or deploy your own Cloudflare Worker ([Self-hosting](https://papertrade-ai.ninabrekkerese.workers.dev/docs/self-hosting)). More answers: [FAQ](https://papertrade-ai.ninabrekkerese.workers.dev/docs/faq).
 
 ## Risk
 
